@@ -1,6 +1,8 @@
 services:
   dagster_grpc:
     build: .
+    env_file:
+      - .env
     container_name: dagster_grpc
     volumes:
       - ./repos:/opt/dagster/app/repos
@@ -15,6 +17,8 @@ services:
 
   dagster_webserver:
     build: .
+    env_file:
+      - .env
     container_name: dagster_webserver
     volumes:
       - ./repos:/opt/dagster/app/repos
@@ -30,6 +34,8 @@ services:
 
   dagster-daemon:
     build: .
+    env_file:
+      - .env
     container_name: dagster-daemon
     volumes:
       - ./repos:/opt/dagster/app/repos

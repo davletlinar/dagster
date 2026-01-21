@@ -10,10 +10,10 @@ import numpy as np
 from .tools import convert_to_dict, replace_stores
 from dotenv import load_dotenv
 import os
+from pathlib import Path
 from .hooks import send_telegram_message
 
 from dagster import (
-    ExperimentalWarning,
     asset,
     define_asset_job,
     build_schedule_from_partitioned_job,
@@ -29,9 +29,7 @@ from dagster import (
 # Define logger
 logger = get_dagster_logger('role_logger')
 # Load environment variables
-load_dotenv()
-# Filter warnings
-warnings.filterwarnings("ignore", category=ExperimentalWarning)
+load_dotenv(dotenv_path=Path(__file__).parent.parent / '.env')
 # Load environment variables
 ROLE_API_USERNAME = os.environ['ROLE_API_USERNAME']
 ROLE_API_PASSWORD = os.environ['ROLE_API_PASSWORD']

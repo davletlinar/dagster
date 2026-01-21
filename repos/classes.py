@@ -1,4 +1,3 @@
-from numpy import partition
 from sqlmodel import Field, SQLModel
 from datetime import datetime
 from decimal import Decimal
@@ -28,7 +27,7 @@ class Calls(SQLModel, table=True):
     agent: str
     username: str
     record: str
-    transcription: str
+    transcription: str = Field(default=None)
     
     
 class Transcriptions(SQLModel, table=True):

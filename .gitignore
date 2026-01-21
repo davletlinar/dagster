@@ -9,3 +9,4 @@ notebooks/
 repos/megafon_vats_data/
 repos/__pycache__/
 tests/
+scripts/

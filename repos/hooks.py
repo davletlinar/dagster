@@ -2,17 +2,19 @@ from dagster import AssetExecutionContext
 import requests
 import os
 from dotenv import load_dotenv
+from pathlib import Path
 
 import requests
-from typing import Optional
 
-load_dotenv()
+load_dotenv(
+    dotenv_path=Path(__file__).parent.parent / '.env',
+)
 
 def send_telegram_message(
-    message: str,
-    bot_token: str = os.environ["TELEGRAM_BOT_TOKEN"],
-    chat_id: str = os.environ["TELEGRAM_CHAT_ID"],
-    parse_mode: Optional[str] = "Markdown"
+    message,
+    bot_token = os.environ["TELEGRAM_BOT_TOKEN"],
+    chat_id = os.environ["TELEGRAM_CHAT_ID"],
+    parse_mode = "Markdown"
 ) -> None:
     """
     Send a message using Telegram Bot API

@@ -45,8 +45,8 @@ insert into locations (location) values
 
 -- insert current month into Variables table
 insert into variables (key, value) values
-    ('current_month_1', '2025-01-01'),
-    ('current_month_2', '2025-01-01'),
-    ('current_month_3', '2025-01-01'),
-    ('current_month_4', '2025-01-01'),
-    ('current_month_5', '2025-01-01'),
+    ('current_month_1', '2025-03-01'),
+    ('current_month_2', '2025-03-01'),
+    ('current_month_3', '2025-03-01'),
+    ('current_month_4', '2025-03-01'),
+    ('current_month_5', '2025-03-01'),
